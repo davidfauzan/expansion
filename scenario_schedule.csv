@@ -1,0 +1,307 @@
+region,city,opening_month,scenario
+JABAR,BANDUNG BARAT,2027-05-01,Agresif
+JABAR,BANDUNG KOTA,2027-05-01,Agresif
+JABAR,CIAMIS,2027-05-01,Agresif
+JABAR,CIANJUR,2027-05-01,Agresif
+JABAR,CIMAHI KOTA,2027-05-01,Agresif
+JABAR,CIREBON KAB,2027-05-01,Agresif
+JABAR,CIREBON KOTA,2027-05-01,Agresif
+JABAR,GARUT,2027-05-01,Agresif
+JABAR,INDRAMAYU KAB,2027-05-01,Agresif
+JABAR,KAB BANDUNG,2027-05-01,Agresif
+JABAR,KAWARANG KAB,2027-05-01,Agresif
+JABAR,KOTA BANJAR,2027-05-01,Agresif
+JABAR,KUNINGAN KAB,2027-05-01,Agresif
+JABAR,KUNINGAN KOTA,2027-05-01,Agresif
+JABAR,Kota Bekasi,2027-05-01,Agresif
+JABAR,MAJALENGKA,2027-05-01,Agresif
+JABAR,PANGANDARAN,2027-05-01,Agresif
+JABAR,PURWAKARTA,2027-05-01,Agresif
+JABAR,SUBANG KAB,2027-05-01,Agresif
+JABAR,SUKABUMI KAB,2027-05-01,Agresif
+JABAR,SUKABUMI KOTA,2027-05-01,Agresif
+JABAR,SUMEDANG KAB,2027-05-01,Agresif
+JABAR,TASIKMALAYA KAB,2027-05-01,Agresif
+JABAR,TASIKMALAYA KOTA,2027-05-01,Agresif
+JATENG,Banjarnegara,2027-10-01,Agresif
+JATENG,Bantul,2027-10-01,Agresif
+JATENG,Banyumas,2027-10-01,Agresif
+JATENG,Batang,2027-10-01,Agresif
+JATENG,Blora,2027-10-01,Agresif
+JATENG,Boyolali,2027-10-01,Agresif
+JATENG,Brebes,2027-10-01,Agresif
+JATENG,Cilacap,2027-10-01,Agresif
+JATENG,Demak,2027-10-01,Agresif
+JATENG,Grobogan,2027-10-01,Agresif
+JATENG,Gunung Kidul,2027-10-01,Agresif
+JATENG,Jepara,2027-10-01,Agresif
+JATENG,Jogjakarta,2027-10-01,Agresif
+JATENG,Kab Pekalongan,2027-10-01,Agresif
+JATENG,Kab. Magelang,2027-10-01,Agresif
+JATENG,Kab. Semarang,2027-10-01,Agresif
+JATENG,Karanganyar,2027-10-01,Agresif
+JATENG,Kebumen,2027-10-01,Agresif
+JATENG,Kendal,2027-10-01,Agresif
+JATENG,Klaten,2027-10-01,Agresif
+JATENG,Kota Magelang,2027-10-01,Agresif
+JATENG,Kota Pekalongan,2027-10-01,Agresif
+JATENG,Kota Semarang,2027-10-01,Agresif
+JATENG,Kota Tegal,2027-10-01,Agresif
+JATENG,Kudus,2027-10-01,Agresif
+JATENG,Kulon Progo,2027-10-01,Agresif
+JATENG,Pati,2027-10-01,Agresif
+JATENG,Pemalang,2027-10-01,Agresif
+JATENG,Purbalingga,2027-10-01,Agresif
+JATENG,Purwokerto,2027-10-01,Agresif
+JATENG,Purworejo,2027-10-01,Agresif
+JATENG,Rembang,2027-10-01,Agresif
+JATENG,Salatiga,2027-10-01,Agresif
+JATENG,Sleman,2027-10-01,Agresif
+JATENG,Solo/Surakarta,2027-10-01,Agresif
+JATENG,Sragen,2027-10-01,Agresif
+JATENG,Sukoharjo,2027-10-01,Agresif
+JATENG,Temanggung,2027-10-01,Agresif
+JATENG,Wonogiri,2027-10-01,Agresif
+JATENG,Wonosobo,2027-10-01,Agresif
+JATIM,BANYUWANGI,2027-10-01,Agresif
+JATIM,Bangkalan,2027-10-01,Agresif
+JATIM,Batu,2027-10-01,Agresif
+JATIM,Bojonegoro,2027-10-01,Agresif
+JATIM,Bondowoso,2027-10-01,Agresif
+JATIM,GRESIK,2027-10-01,Agresif
+JATIM,JEMBER,2027-10-01,Agresif
+JATIM,Jombang,2027-10-01,Agresif
+JATIM,Kab Blitar,2027-10-01,Agresif
+JATIM,Kab Kediri,2027-10-01,Agresif
+JATIM,Kab Madiun,2027-10-01,Agresif
+JATIM,Kab Malang,2027-10-01,Agresif
+JATIM,Kab Mojokerto,2027-10-01,Agresif
+JATIM,Kab Pasuruan,2027-10-01,Agresif
+JATIM,Kab Probolinggo,2027-10-01,Agresif
+JATIM,Kota BLITAR,2027-10-01,Agresif
+JATIM,Kota Kediri,2027-10-01,Agresif
+JATIM,Kota MADIUN,2027-10-01,Agresif
+JATIM,Kota MALANG,2027-10-01,Agresif
+JATIM,Kota MOJOKERTO,2027-10-01,Agresif
+JATIM,Kota Pasuruan,2027-10-01,Agresif
+JATIM,Kota Probolinggo,2027-10-01,Agresif
+JATIM,LAMONGAN,2027-10-01,Agresif
+JATIM,Lumajang,2027-10-01,Agresif
+JATIM,Magetan,2027-10-01,Agresif
+JATIM,Nganjuk,2027-10-01,Agresif
+JATIM,Ngawi,2027-10-01,Agresif
+JATIM,Pacitan,2027-10-01,Agresif
+JATIM,Pamekasan,2027-10-01,Agresif
+JATIM,Ponorogo,2027-10-01,Agresif
+JATIM,SIDOARJO,2027-10-01,Agresif
+JATIM,SITUBONDO,2027-10-01,Agresif
+JATIM,SURABAYA,2027-10-01,Agresif
+JATIM,Sampang,2027-10-01,Agresif
+JATIM,Sumenep,2027-10-01,Agresif
+JATIM,TULUNGAGUNG,2027-10-01,Agresif
+JATIM,Trenggalek,2027-10-01,Agresif
+JATIM,Tuban,2027-10-01,Agresif
+JABAR,BANDUNG BARAT,2027-06-01,Phasing
+JABAR,BANDUNG KOTA,2027-05-01,Phasing
+JABAR,CIAMIS,2027-09-01,Phasing
+JABAR,CIANJUR,2027-07-01,Phasing
+JABAR,CIMAHI KOTA,2027-07-01,Phasing
+JABAR,CIREBON KAB,2027-07-01,Phasing
+JABAR,CIREBON KOTA,2027-05-01,Phasing
+JABAR,GARUT,2027-08-01,Phasing
+JABAR,INDRAMAYU KAB,2027-07-01,Phasing
+JABAR,KAB BANDUNG,2027-07-01,Phasing
+JABAR,KAWARANG KAB,2027-06-01,Phasing
+JABAR,KOTA BANJAR,2027-11-01,Phasing
+JABAR,KUNINGAN KAB,2027-11-01,Phasing
+JABAR,KUNINGAN KOTA,2027-07-01,Phasing
+JABAR,Kota Bekasi,2027-05-01,Phasing
+JABAR,MAJALENGKA,2027-06-01,Phasing
+JABAR,PANGANDARAN,2027-11-01,Phasing
+JABAR,PURWAKARTA,2027-08-01,Phasing
+JABAR,SUBANG KAB,2027-07-01,Phasing
+JABAR,SUKABUMI KAB,2027-07-01,Phasing
+JABAR,SUKABUMI KOTA,2027-07-01,Phasing
+JABAR,SUMEDANG KAB,2027-07-01,Phasing
+JABAR,TASIKMALAYA KAB,2027-07-01,Phasing
+JABAR,TASIKMALAYA KOTA,2027-06-01,Phasing
+JATENG,Banjarnegara,2028-08-01,Phasing
+JATENG,Bantul,2028-02-01,Phasing
+JATENG,Banyumas,2028-11-01,Phasing
+JATENG,Batang,2027-11-01,Phasing
+JATENG,Blora,2028-03-01,Phasing
+JATENG,Boyolali,2027-12-01,Phasing
+JATENG,Brebes,2028-03-01,Phasing
+JATENG,Cilacap,2027-10-01,Phasing
+JATENG,Demak,2028-02-01,Phasing
+JATENG,Grobogan,2028-10-01,Phasing
+JATENG,Gunung Kidul,2028-09-01,Phasing
+JATENG,Jepara,2028-01-01,Phasing
+JATENG,Jogjakarta,2027-10-01,Phasing
+JATENG,Kab Pekalongan,2028-01-01,Phasing
+JATENG,Kab. Magelang,2027-11-01,Phasing
+JATENG,Kab. Semarang,2027-12-01,Phasing
+JATENG,Karanganyar,2028-04-01,Phasing
+JATENG,Kebumen,2028-08-01,Phasing
+JATENG,Kendal,2027-11-01,Phasing
+JATENG,Klaten,2028-04-01,Phasing
+JATENG,Kota Magelang,2027-12-01,Phasing
+JATENG,Kota Pekalongan,2027-11-01,Phasing
+JATENG,Kota Semarang,2027-10-01,Phasing
+JATENG,Kota Tegal,2028-01-01,Phasing
+JATENG,Kudus,2027-10-01,Phasing
+JATENG,Kulon Progo,2028-06-01,Phasing
+JATENG,Pati,2028-02-01,Phasing
+JATENG,Pemalang,2028-04-01,Phasing
+JATENG,Purbalingga,2028-03-01,Phasing
+JATENG,Purwokerto,2028-03-01,Phasing
+JATENG,Purworejo,2028-05-01,Phasing
+JATENG,Rembang,2028-07-01,Phasing
+JATENG,Salatiga,2028-02-01,Phasing
+JATENG,Sleman,2028-11-01,Phasing
+JATENG,Solo/Surakarta,2027-11-01,Phasing
+JATENG,Sragen,2028-06-01,Phasing
+JATENG,Sukoharjo,2028-05-01,Phasing
+JATENG,Temanggung,2028-10-01,Phasing
+JATENG,Wonogiri,2028-09-01,Phasing
+JATENG,Wonosobo,2028-07-01,Phasing
+JATIM,BANYUWANGI,2027-12-01,Phasing
+JATIM,Bangkalan,2028-05-01,Phasing
+JATIM,Batu,2028-06-01,Phasing
+JATIM,Bojonegoro,2028-05-01,Phasing
+JATIM,Bondowoso,2028-11-01,Phasing
+JATIM,GRESIK,2028-01-01,Phasing
+JATIM,JEMBER,2027-12-01,Phasing
+JATIM,Jombang,2028-03-01,Phasing
+JATIM,Kab Blitar,2028-04-01,Phasing
+JATIM,Kab Kediri,2028-04-01,Phasing
+JATIM,Kab Madiun,2028-04-01,Phasing
+JATIM,Kab Malang,2027-11-01,Phasing
+JATIM,Kab Mojokerto,2028-02-01,Phasing
+JATIM,Kab Pasuruan,2028-02-01,Phasing
+JATIM,Kab Probolinggo,2028-04-01,Phasing
+JATIM,Kota BLITAR,2027-10-01,Phasing
+JATIM,Kota Kediri,2028-07-01,Phasing
+JATIM,Kota MADIUN,2027-10-01,Phasing
+JATIM,Kota MALANG,2027-10-01,Phasing
+JATIM,Kota MOJOKERTO,2028-01-01,Phasing
+JATIM,Kota Pasuruan,2028-01-01,Phasing
+JATIM,Kota Probolinggo,2028-03-01,Phasing
+JATIM,LAMONGAN,2027-10-01,Phasing
+JATIM,Lumajang,2028-02-01,Phasing
+JATIM,Magetan,2028-11-01,Phasing
+JATIM,Nganjuk,2028-07-01,Phasing
+JATIM,Ngawi,2028-11-01,Phasing
+JATIM,Pacitan,2028-04-01,Phasing
+JATIM,Pamekasan,2028-01-01,Phasing
+JATIM,Ponorogo,2028-09-01,Phasing
+JATIM,SIDOARJO,2027-10-01,Phasing
+JATIM,SITUBONDO,2027-12-01,Phasing
+JATIM,SURABAYA,2027-10-01,Phasing
+JATIM,Sampang,2028-01-01,Phasing
+JATIM,Sumenep,2028-06-01,Phasing
+JATIM,TULUNGAGUNG,2027-10-01,Phasing
+JATIM,Trenggalek,2028-08-01,Phasing
+JATIM,Tuban,2028-05-01,Phasing
+JABAR,BANDUNG KOTA,2027-05-01,Prioritas Revenue
+JABAR,Kota Bekasi,2027-05-01,Prioritas Revenue
+JABAR,CIREBON KOTA,2027-05-01,Prioritas Revenue
+JABAR,TASIKMALAYA KOTA,2027-06-01,Prioritas Revenue
+JABAR,BANDUNG BARAT,2027-06-01,Prioritas Revenue
+JABAR,MAJALENGKA,2027-06-01,Prioritas Revenue
+JABAR,KAWARANG KAB,2027-06-01,Prioritas Revenue
+JABAR,CIAMIS,2027-07-01,Prioritas Revenue
+JABAR,CIANJUR,2027-07-01,Prioritas Revenue
+JABAR,CIMAHI KOTA,2027-07-01,Prioritas Revenue
+JABAR,GARUT,2027-07-01,Prioritas Revenue
+JABAR,INDRAMAYU KAB,2027-07-01,Prioritas Revenue
+JABAR,KOTA BANJAR,2027-07-01,Prioritas Revenue
+JABAR,KUNINGAN KAB,2027-07-01,Prioritas Revenue
+JABAR,KUNINGAN KOTA,2027-07-01,Prioritas Revenue
+JABAR,PANGANDARAN,2027-07-01,Prioritas Revenue
+JABAR,PURWAKARTA,2027-07-01,Prioritas Revenue
+JABAR,SUKABUMI KAB,2027-07-01,Prioritas Revenue
+JABAR,SUKABUMI KOTA,2027-08-01,Prioritas Revenue
+JABAR,SUMEDANG KAB,2027-08-01,Prioritas Revenue
+JABAR,KAB BANDUNG,2027-09-01,Prioritas Revenue
+JABAR,CIREBON KAB,2027-11-01,Prioritas Revenue
+JABAR,SUBANG KAB,2027-11-01,Prioritas Revenue
+JABAR,TASIKMALAYA KAB,2027-11-01,Prioritas Revenue
+JATENG,Jogjakarta,2027-10-01,Prioritas Revenue
+JATENG,Kota Semarang,2027-10-01,Prioritas Revenue
+JATENG,Cilacap,2027-10-01,Prioritas Revenue
+JATENG,Kudus,2027-10-01,Prioritas Revenue
+JATENG,Kab Pekalongan,2027-11-01,Prioritas Revenue
+JATENG,Kab. Semarang,2027-11-01,Prioritas Revenue
+JATENG,Kota Magelang,2027-11-01,Prioritas Revenue
+JATENG,Kota Tegal,2027-11-01,Prioritas Revenue
+JATENG,Purwokerto,2027-11-01,Prioritas Revenue
+JATENG,Solo/Surakarta,2027-12-01,Prioritas Revenue
+JATENG,Jepara,2027-12-01,Prioritas Revenue
+JATENG,Kendal,2027-12-01,Prioritas Revenue
+JATENG,Klaten,2028-01-01,Prioritas Revenue
+JATENG,Banjarnegara,2028-01-01,Prioritas Revenue
+JATENG,Bantul,2028-01-01,Prioritas Revenue
+JATENG,Banyumas,2028-02-01,Prioritas Revenue
+JATENG,Batang,2028-02-01,Prioritas Revenue
+JATENG,Blora,2028-02-01,Prioritas Revenue
+JATENG,Boyolali,2028-02-01,Prioritas Revenue
+JATENG,Brebes,2028-03-01,Prioritas Revenue
+JATENG,Demak,2028-03-01,Prioritas Revenue
+JATENG,Grobogan,2028-03-01,Prioritas Revenue
+JATENG,Gunung Kidul,2028-03-01,Prioritas Revenue
+JATENG,Kab. Magelang,2028-04-01,Prioritas Revenue
+JATENG,Karanganyar,2028-04-01,Prioritas Revenue
+JATENG,Kebumen,2028-04-01,Prioritas Revenue
+JATENG,Kota Pekalongan,2028-05-01,Prioritas Revenue
+JATENG,Kulon Progo,2028-05-01,Prioritas Revenue
+JATENG,Pati,2028-06-01,Prioritas Revenue
+JATENG,Pemalang,2028-06-01,Prioritas Revenue
+JATENG,Purbalingga,2028-07-01,Prioritas Revenue
+JATENG,Purworejo,2028-07-01,Prioritas Revenue
+JATENG,Rembang,2028-08-01,Prioritas Revenue
+JATENG,Salatiga,2028-08-01,Prioritas Revenue
+JATENG,Sleman,2028-09-01,Prioritas Revenue
+JATENG,Sragen,2028-09-01,Prioritas Revenue
+JATENG,Sukoharjo,2028-10-01,Prioritas Revenue
+JATENG,Temanggung,2028-10-01,Prioritas Revenue
+JATENG,Wonogiri,2028-11-01,Prioritas Revenue
+JATENG,Wonosobo,2028-11-01,Prioritas Revenue
+JATIM,SURABAYA,2027-10-01,Prioritas Revenue
+JATIM,Kota MALANG,2027-10-01,Prioritas Revenue
+JATIM,LAMONGAN,2027-10-01,Prioritas Revenue
+JATIM,SIDOARJO,2027-10-01,Prioritas Revenue
+JATIM,BANYUWANGI,2027-10-01,Prioritas Revenue
+JATIM,JEMBER,2027-10-01,Prioritas Revenue
+JATIM,Kota BLITAR,2027-10-01,Prioritas Revenue
+JATIM,Kota MADIUN,2027-11-01,Prioritas Revenue
+JATIM,SITUBONDO,2027-12-01,Prioritas Revenue
+JATIM,TULUNGAGUNG,2027-12-01,Prioritas Revenue
+JATIM,GRESIK,2027-12-01,Prioritas Revenue
+JATIM,Kota Kediri,2028-01-01,Prioritas Revenue
+JATIM,Kota MOJOKERTO,2028-01-01,Prioritas Revenue
+JATIM,Bangkalan,2028-01-01,Prioritas Revenue
+JATIM,Batu,2028-01-01,Prioritas Revenue
+JATIM,Bojonegoro,2028-01-01,Prioritas Revenue
+JATIM,Bondowoso,2028-02-01,Prioritas Revenue
+JATIM,Jombang,2028-02-01,Prioritas Revenue
+JATIM,Kab Blitar,2028-02-01,Prioritas Revenue
+JATIM,Kab Kediri,2028-03-01,Prioritas Revenue
+JATIM,Kab Madiun,2028-03-01,Prioritas Revenue
+JATIM,Kab Malang,2028-04-01,Prioritas Revenue
+JATIM,Kab Mojokerto,2028-04-01,Prioritas Revenue
+JATIM,Kab Pasuruan,2028-04-01,Prioritas Revenue
+JATIM,Kab Probolinggo,2028-04-01,Prioritas Revenue
+JATIM,Kota Pasuruan,2028-04-01,Prioritas Revenue
+JATIM,Kota Probolinggo,2028-05-01,Prioritas Revenue
+JATIM,Lumajang,2028-05-01,Prioritas Revenue
+JATIM,Magetan,2028-05-01,Prioritas Revenue
+JATIM,Nganjuk,2028-06-01,Prioritas Revenue
+JATIM,Ngawi,2028-06-01,Prioritas Revenue
+JATIM,Pacitan,2028-07-01,Prioritas Revenue
+JATIM,Pamekasan,2028-07-01,Prioritas Revenue
+JATIM,Ponorogo,2028-08-01,Prioritas Revenue
+JATIM,Sampang,2028-09-01,Prioritas Revenue
+JATIM,Sumenep,2028-11-01,Prioritas Revenue
+JATIM,Trenggalek,2028-11-01,Prioritas Revenue
+JATIM,Tuban,2028-11-01,Prioritas Revenue
