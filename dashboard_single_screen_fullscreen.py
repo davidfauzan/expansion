@@ -131,69 +131,58 @@ st.html("""
         margin-bottom: 0.15rem !important;
     }
 
-    /* Inputs */
-    [data-testid="stSelectbox"] [data-baseweb="select"] > div,
-    [data-testid="stNumberInput"] input {
-        background: #FFFFFF !important;
-        border-color: #D7E5D3 !important;
-        color: #263D31 !important;
-        min-height: 2.25rem !important;
-    }
+    
+/* Inputs — FORCE LIGHT THEME */
 
-    [data-testid="stSelectbox"] *,
-    [data-testid="stNumberInput"] input {
-        color: #263D31 !important;
-        -webkit-text-fill-color: #263D31 !important;
-    }
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D7E5D3 !important;
+    color: #263D31 !important;
+}
 
-    [data-testid="stSlider"] {
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-    }
+[data-testid="stSelectbox"] div[data-baseweb="select"] input,
+[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+[data-testid="stSelectbox"] div[role="combobox"] {
+    background-color: transparent !important;
+    color: #263D31 !important;
+    -webkit-text-fill-color: #263D31 !important;
+}
 
-    [data-testid="stSelectbox"],
-    [data-testid="stNumberInput"] {
-        margin-bottom: 0 !important;
-    }
+[data-testid="stNumberInput"] input {
+    background-color: #FFFFFF !important;
+    color: #263D31 !important;
+    -webkit-text-fill-color: #263D31 !important;
+    border-color: #D7E5D3 !important;
+}
 
-    [data-testid="stSlider"] [role="slider"] {
-        background: #16834A !important;
-        border-color: #16834A !important;
-    }
+[data-testid="stNumberInput"] button {
+    background-color: #F3F8F0 !important;
+    color: #263D31 !important;
+    border-color: #D7E5D3 !important;
+}
 
-    [data-testid="stCheckbox"] label,
-    [data-testid="stCheckbox"] label p {
-        color: #263D31 !important;
-        font-size: 0.75rem !important;
-    }
+[data-testid="stSelectbox"] svg {
+    fill: #263D31 !important;
+    color: #263D31 !important;
+}
 
-    [data-testid="stCaptionContainer"] {
-        color: #718176 !important;
-    }
+/* Dropdown menu options */
+div[data-baseweb="popover"] {
+    background-color: #FFFFFF !important;
+}
 
-    [data-testid="stCaptionContainer"] p {
-        font-size: 9px !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-    }
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] ul,
+div[data-baseweb="popover"] [role="option"] {
+    background-color: #FFFFFF !important;
+    color: #263D31 !important;
+}
 
-    [data-testid="stMarkdownContainer"] {
-        margin-bottom: 0 !important;
-    }
+div[data-baseweb="popover"] [role="option"]:hover {
+    background-color: #F3F8F0 !important;
+    color: #174B35 !important;
+}
 
-    [data-testid="stPlotlyChart"] {
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-        background: #FFFFFF !important;
-        border: 1px solid #DFE9DC;
-        border-radius: 13px;
-        padding: 4px;
-    }
-
-    hr {
-        border-color: #DFE9DC !important;
-        margin: 0.2rem 0 !important;
-    }
 
     /* Header */
     .top-header {
