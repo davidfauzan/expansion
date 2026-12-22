@@ -140,6 +140,18 @@ h1, h2, h3, h4, p, label,
     border-color: #A9C9A4 !important;
 }
 
+/* Number input: specificity dinaikkan agar menang dari CSS bawaan */
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"][data-testid="stNumberInput"] *,
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"][data-testid="stNumberInput"] *:focus,
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"][data-testid="stNumberInput"] *:focus-within,
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"][data-testid="stNumberInput"] *:hover {
+    border-color: #D7E5D3 !important;
+    border-image: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background-image: none !important;
+}
+
 /* Number input: satu border tipis, tanpa bayangan tebal */
 [data-testid="stNumberInput"],
 [data-testid="stNumberInput"] * {
@@ -246,9 +258,8 @@ h1, h2, h3, h4, p, label,
 
 /* KPI cards */
 .kpi-card {
-    background: #F3F8F0;
-    border: 1px solid #DFE9DC;
-    border-top: 4px solid var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--bd);
     border-radius: 12px;
     padding: 12px 15px;
     min-height: 108px;
@@ -607,28 +618,28 @@ kpi_items = [
         "KOTA DIBUKA",
         f"{item['opened']:,}",
         "dari 102 kota",
-        GREEN,
+        ("#DDEFE3", "#C5E3D0"),
     ),
     (
         "OMSET BULAN INI" if unit == "Revenue (Rp)" else "VOLUME BULAN INI",
         monthly_display,
         unit_note or selected_month.strftime("%B %Y"),
-        LIME,
+        ("#EDF6CF", "#DCEBA6"),
     ),
     (
         "KUMULATIF",
         cumulative_display,
         unit_note or "sejak May 2027",
-        YELLOW,
+        ("#FBF0CC", "#F2E0A0"),
     ),
 ]
 
 kpi_cols = st.columns(3, gap="medium")
 
-for col, (label, value, foot, accent) in zip(kpi_cols, kpi_items):
+for col, (label, value, foot, (bg, bd)) in zip(kpi_cols, kpi_items):
     with col:
         st.html(f"""
-        <div class="kpi-card" style="--accent:{accent}">
+        <div class="kpi-card" style="--bg:{bg}; --bd:{bd}">
             <div class="kpi-label">{html.escape(label)}</div>
             <div class="kpi-value">{html.escape(value)}</div>
             <div class="kpi-foot">{html.escape(foot)}</div>
