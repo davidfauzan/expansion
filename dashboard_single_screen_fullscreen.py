@@ -48,7 +48,7 @@ PIECES_PER_CARTON = {
 # 2. GLOBAL CSS
 # ============================================================
 
-st.html("""
+st.markdown("""
 <style>
 /* ============================================================
    FORCE LIGHT APPEARANCE INDEPENDENT OF DEVICE / BROWSER THEME
@@ -101,26 +101,32 @@ h1, h2, h3, h4, p, label,
    SELECTBOX CONTROL — WHITE BODY, TEXT AND ARROW
    ============================================================ */
 [data-testid="stSelectbox"],
-[data-testid="stSelectbox"] * {
+[data-testid="stSelectbox"] *,
+[data-testid="stSelectbox"] *::before,
+[data-testid="stSelectbox"] *::after {
     color-scheme: light !important;
 }
 
+/* Streamlit / BaseWeb select root and every nested surface */
 [data-testid="stSelectbox"] [data-baseweb="select"],
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     color: #263D31 !important;
-    border: 1px solid #D7E5D3 !important;
+    border-color: #D7E5D3 !important;
     border-radius: 9px !important;
     box-shadow: none !important;
 }
 
-/* Keep selected-value area white */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div {
-    background: #FFFFFF !important;
+/* Defeat dark-theme fills applied to BaseWeb internal wrappers */
+[data-testid="stSelectbox"] [data-baseweb="select"] div,
+[data-testid="stSelectbox"] [data-baseweb="select"] span {
     background-color: #FFFFFF !important;
     color: #263D31 !important;
-    box-shadow: none !important;
+    -webkit-text-fill-color: #263D31 !important;
 }
 
 /* Arrow wrapper and icon */
@@ -325,7 +331,7 @@ h1, h2, h3, h4, p, label,
     .header-tag { font-size: 9px; }
 }
 </style>
-""")
+""", unsafe_allow_html=True)
 
 
 # ============================================================
