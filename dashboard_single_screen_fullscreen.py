@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import html
 import json
@@ -11,7 +10,7 @@ import plotly.express as px
 
 
 # ============================================================
-# PAGE CONFIGURATION
+# CONFIG
 # ============================================================
 
 st.set_page_config(
@@ -31,369 +30,9 @@ TEXT = "#263D31"
 MUTED = "#718176"
 BORDER = "#DFE9DC"
 PALE = "#F3F8F0"
-WHITE = "#FFFFFF"
 
 MONTHS = pd.date_range("2027-05-01", "2028-12-01", freq="MS")
 SCENARIOS = ["Agresif", "Phasing"]
-
-PIECES_PER_CARTON = {
-    "3s": 180,
-    "5s": 200,
-    "35s": 210,
-    "5kg": 250,
-}
-
-
-# ============================================================
-# GLOBAL CSS — LIGHT THEME
-# ============================================================
-
-st.html("""
-<style>
-
-/* =========================================================
-   GLOBAL LIGHT MODE
-   ========================================================= */
-
-:root {
-    color-scheme: light !important;
-}
-
-html,
-body,
-[data-testid="stApp"],
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"],
-.main {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-}
-
-/* Hide Streamlit toolbar */
-[data-testid="stHeader"],
-[data-testid="stToolbar"],
-[data-testid="stDeployButton"],
-[data-testid="stMainMenu"],
-[data-testid="stDecoration"],
-[data-testid="stStatusWidget"],
-footer {
-    display: none !important;
-}
-
-/* Main container */
-.block-container {
-    max-width: 1800px !important;
-    width: 100% !important;
-    padding: 0.8rem 1.1rem 0.5rem !important;
-    margin: auto !important;
-}
-
-/* Typography */
-h1, h2, h3, h4, p, label {
-    color: #263D31;
-}
-
-[data-testid="stWidgetLabel"] p {
-    color: #263D31 !important;
-    font-weight: 650 !important;
-    font-size: 0.85rem !important;
-    margin-bottom: 0.2rem !important;
-}
-
-
-/* =========================================================
-   SELECTBOX — FORCE WHITE INCLUDING ARROW BUTTON
-   ========================================================= */
-
-/* Apply light color scheme to the complete widget */
-[data-testid="stSelectbox"],
-[data-testid="stSelectbox"] * {
-    color-scheme: light !important;
-}
-
-/* Main selectbox container */
-[data-testid="stSelectbox"] [data-baseweb="select"] {
-    background-color: #FFFFFF !important;
-    border-radius: 9px !important;
-}
-
-/* Control itself */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    border: 1px solid #D7E5D3 !important;
-    border-radius: 9px !important;
-    box-shadow: none !important;
-}
-
-/* All internal elements */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > * {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-}
-
-/* Selected value */
-[data-testid="stSelectbox"] [role="combobox"],
-[data-testid="stSelectbox"] [role="combobox"] * {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-}
-
-/* Arrow container — important */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child,
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child * {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    fill: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-    border-radius: 0 8px 8px 0 !important;
-}
-
-/* Arrow icon */
-[data-testid="stSelectbox"] svg {
-    background-color: transparent !important;
-    fill: #263D31 !important;
-    color: #263D31 !important;
-}
-
-/* Remove dark focus/hover backgrounds */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover {
-    background-color: #FFFFFF !important;
-    border-color: #A9C9A4 !important;
-}
-
-[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {
-    background-color: #FFFFFF !important;
-    border-color: #16834A !important;
-    box-shadow: 0 0 0 1px #16834A !important;
-}
-
-
-/* =========================================================
-   DROPDOWN POPUP
-   ========================================================= */
-
-[data-baseweb="popover"],
-[data-baseweb="popover"] > div,
-[data-baseweb="menu"],
-[data-baseweb="menu"] ul,
-[data-baseweb="popover"] ul {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-}
-
-[data-baseweb="popover"] li,
-[data-baseweb="popover"] [role="option"],
-[data-baseweb="menu"] [role="option"] {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-}
-
-[data-baseweb="popover"] [role="option"]:hover,
-[data-baseweb="menu"] [role="option"]:hover {
-    background-color: #F3F8F0 !important;
-    color: #174B35 !important;
-}
-
-[data-baseweb="popover"] [aria-selected="true"],
-[data-baseweb="menu"] [aria-selected="true"] {
-    background-color: #F3F8F0 !important;
-    color: #174B35 !important;
-}
-
-
-/* =========================================================
-   NUMBER INPUT
-   ========================================================= */
-
-[data-testid="stNumberInput"] input {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-    border-color: #D7E5D3 !important;
-}
-
-[data-testid="stNumberInput"] button {
-    background-color: #F3F8F0 !important;
-    color: #263D31 !important;
-    border-color: #D7E5D3 !important;
-}
-
-[data-testid="stNumberInput"] button:hover {
-    background-color: #E7F1E3 !important;
-}
-
-
-/* =========================================================
-   CHECKBOX AND SLIDER
-   ========================================================= */
-
-[data-testid="stCheckbox"] label,
-[data-testid="stCheckbox"] label p {
-    color: #263D31 !important;
-}
-
-[data-testid="stSlider"] {
-    color: #16834A !important;
-}
-
-[data-testid="stSlider"] [role="slider"] {
-    background-color: #16834A !important;
-    border-color: #16834A !important;
-}
-
-
-/* =========================================================
-   CAPTIONS AND SPACING
-   ========================================================= */
-
-[data-testid="stCaptionContainer"] p {
-    color: #718176 !important;
-    font-size: 0.78rem !important;
-}
-
-[data-testid="stVerticalBlock"] {
-    gap: 0.55rem !important;
-}
-
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
-.top-header {
-    background: linear-gradient(
-        105deg,
-        #174B35 0%,
-        #16834A 72%,
-        #91BD32 100%
-    );
-    border-radius: 12px;
-    padding: 13px 20px;
-    margin-bottom: 14px;
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-sizing: border-box;
-}
-
-.top-kicker {
-    color: #E3F2BC;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 4px;
-}
-
-.top-title {
-    color: #FFFFFF;
-    font-size: 23px;
-    line-height: 1.2;
-    font-weight: 800;
-}
-
-.top-subtitle {
-    color: #E5F0E6;
-    font-size: 11px;
-    margin-top: 3px;
-}
-
-.header-tag {
-    color: #E3F2BC;
-    font-size: 11px;
-    font-weight: 700;
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 22px;
-    padding: 8px 13px;
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   SECTION TITLES
-   ========================================================= */
-
-.section-title {
-    color: #174B35 !important;
-    font-size: 15px;
-    font-weight: 800;
-    margin: 8px 0 5px 2px;
-}
-
-
-/* =========================================================
-   KPI CARDS
-   ========================================================= */
-
-.kpi-card {
-    background: #F3F8F0;
-    border: 1px solid #DFE9DC;
-    border-top: 4px solid var(--accent);
-    border-radius: 12px;
-    padding: 12px 15px;
-    min-height: 108px;
-    box-sizing: border-box;
-}
-
-.kpi-name {
-    color: #174B35;
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 7px;
-}
-
-.kpi-label {
-    color: #718176;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.kpi-value {
-    color: #16834A;
-    font-size: 23px;
-    line-height: 1.2;
-    font-weight: 800;
-    margin: 3px 0 7px;
-}
-
-.kpi-foot {
-    color: #718176;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-
-/* =========================================================
-   PLOTLY CHARTS
-   ========================================================= */
-
-[data-testid="stPlotlyChart"] {
-    background: #FFFFFF !important;
-    border: 1px solid #DFE9DC;
-    border-radius: 12px;
-    padding: 5px;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 900px) {
-    .top-title {
-        font-size: 19px;
-    }
-
-    .header-tag {
-        font-size: 9px;
-    }
-}
-
-</style>
-""")
 
 
 # ============================================================
@@ -402,26 +41,17 @@ h1, h2, h3, h4, p, label {
 
 @st.cache_data
 def load_data():
-
     source = pd.read_csv(BASE_DIR / "source_data.csv")
     schedule = pd.read_csv(BASE_DIR / "scenario_schedule.csv")
 
     source["month"] = pd.to_datetime(source["month"])
-
-    schedule["opening_month"] = pd.to_datetime(
-        schedule["opening_month"]
-    )
-
-    source["sku"] = (
-        source["sku"].astype(str).str.strip().str.lower()
-    )
+    schedule["opening_month"] = pd.to_datetime(schedule["opening_month"])
 
     return source, schedule
 
 
 @st.cache_data
 def load_boundaries():
-
     with open(
         BASE_DIR / "rollout_boundaries.geojson",
         "r",
@@ -431,13 +61,260 @@ def load_boundaries():
 
 
 try:
-
     df, df_schedule = load_data()
-
 except Exception as error:
-
     st.error(f"Gagal membaca file data: {error}")
     st.stop()
+
+
+# ============================================================
+# CSS — ULTRA COMPACT FULLSCREEN STYLE
+# ============================================================
+
+st.html("""
+<style>
+    /* Remove Streamlit chrome */
+    [data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDeployButton"],
+    [data-testid="stMainMenu"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"] {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        min-height: 0 !important;
+    }
+
+    header[data-testid="stHeader"],
+    #MainMenu,
+    footer {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Page canvas */
+    html, body,
+    [data-testid="stApp"],
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    .main {
+        background: #FFFFFF !important;
+        color: #263D31 !important;
+    }
+
+    [data-testid="stAppViewContainer"] {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    [data-testid="stMain"] {
+        padding-top: 0 !important;
+    }
+
+    .block-container {
+        max-width: 1800px !important;
+        width: 100% !important;
+        padding: 0.75rem 1rem 0.35rem !important;
+        margin: 0 auto !important;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, p, label {
+        color: #263D31;
+    }
+
+    [data-testid="stWidgetLabel"] p {
+        color: #263D31 !important;
+        font-weight: 650 !important;
+        font-size: 0.78rem !important;
+        margin-bottom: 0.15rem !important;
+    }
+
+    /* Inputs */
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    [data-testid="stNumberInput"] input {
+        background: #FFFFFF !important;
+        border-color: #D7E5D3 !important;
+        color: #263D31 !important;
+        min-height: 2.25rem !important;
+    }
+
+    [data-testid="stSelectbox"] *,
+    [data-testid="stNumberInput"] input {
+        color: #263D31 !important;
+        -webkit-text-fill-color: #263D31 !important;
+    }
+
+    [data-testid="stSlider"] {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    [data-testid="stSelectbox"],
+    [data-testid="stNumberInput"] {
+        margin-bottom: 0 !important;
+    }
+
+    [data-testid="stSlider"] [role="slider"] {
+        background: #16834A !important;
+        border-color: #16834A !important;
+    }
+
+    [data-testid="stCheckbox"] label,
+    [data-testid="stCheckbox"] label p {
+        color: #263D31 !important;
+        font-size: 0.75rem !important;
+    }
+
+    [data-testid="stCaptionContainer"] {
+        color: #718176 !important;
+    }
+
+    [data-testid="stCaptionContainer"] p {
+        font-size: 9px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    [data-testid="stMarkdownContainer"] {
+        margin-bottom: 0 !important;
+    }
+
+    [data-testid="stPlotlyChart"] {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        background: #FFFFFF !important;
+        border: 1px solid #DFE9DC;
+        border-radius: 13px;
+        padding: 4px;
+    }
+
+    hr {
+        border-color: #DFE9DC !important;
+        margin: 0.2rem 0 !important;
+    }
+
+    /* Header */
+    .top-header {
+        background: linear-gradient(
+            105deg,
+            #174B35 0%,
+            #16834A 72%,
+            #91BD32 100%
+        );
+        border-radius: 10px;
+        padding: 9px 16px;
+        margin: 0 0 7px 0;
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    .top-kicker {
+        color: #E3F2BC;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        margin-bottom: 3px;
+    }
+
+    .top-title {
+        color: #FFFFFF;
+        font-size: 19px;
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.35px;
+    }
+
+    .top-subtitle {
+        color: #E5F0E6;
+        font-size: 9px;
+        margin-top: 2px;
+    }
+
+    .header-tag {
+        color: #E3F2BC;
+        font-size: 10px;
+        font-weight: 700;
+        border: 1px solid rgba(255,255,255,.3);
+        border-radius: 20px;
+        padding: 6px 11px;
+        white-space: nowrap;
+    }
+
+    /* KPI cards */
+    .kpi-card {
+        background: #F3F8F0;
+        border: 1px solid #DFE9DC;
+        border-top: 3px solid var(--accent);
+        border-radius: 10px;
+        padding: 7px 10px 6px;
+        min-height: 70px;
+        box-sizing: border-box;
+    }
+
+    .kpi-name {
+        color: #174B35;
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 3px;
+    }
+
+    .kpi-label {
+        color: #718176;
+        font-size: 9px;
+        font-weight: 650;
+    }
+
+    .kpi-value {
+        color: #16834A;
+        font-size: 16px;
+        line-height: 1.1;
+        font-weight: 800;
+        margin: 1px 0 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .kpi-foot {
+        color: #718176;
+        font-size: 9px;
+    }
+
+    .section-title {
+        color: #174B35;
+        font-size: 12px;
+        font-weight: 800;
+        margin: 0 0 1px 2px;
+    }
+
+    .section-sub {
+        color: #718176;
+        font-size: 10px;
+        margin: 0 0 5px 2px;
+    }
+
+    [data-testid="stVerticalBlock"] {
+        gap: 0.35rem !important;
+    }
+
+    @media (max-height: 820px) {
+        .block-container {
+            padding-top: 0.55rem !important;
+            padding-bottom: 0.2rem !important;
+        }
+
+        .top-header {
+            min-height: 54px;
+            padding-top: 7px;
+            padding-bottom: 7px;
+        }
+    }
+</style>
+""")
 
 
 # ============================================================
@@ -446,23 +323,20 @@ except Exception as error:
 
 st.html("""
 <div class="top-header">
-    <div>
-        <div class="top-kicker">REGIONAL EXPANSION</div>
-        <div class="top-title">Rollout Simulation Dashboard</div>
-        <div class="top-subtitle">
-            Jawa Barat · Jawa Timur · Jawa Tengah &amp; DIY
-        </div>
+  <div>
+    <div class="top-kicker">REGIONAL EXPANSION</div>
+    <div class="top-title">Rollout Simulation Dashboard</div>
+    <div class="top-subtitle">
+        Jawa Barat · Jawa Timur · Jawa Tengah &amp; DIY
     </div>
-
-    <div class="header-tag">
-        MAY 2027 — DEC 2028
-    </div>
+  </div>
+  <div class="header-tag">MAY 2027 — DEC 2028</div>
 </div>
 """)
 
 
 # ============================================================
-# FILTERS
+# FILTERS + TIMELINE
 # ============================================================
 
 regions = ["Semua"] + sorted(
@@ -479,65 +353,58 @@ f1, f2, f3, f4, f5 = st.columns(
 )
 
 with f1:
-
     selected_region = st.selectbox(
         "Region",
         regions,
-        key="region_filter"
+        key="ss_region"
     )
 
 with f2:
-
     selected_sku = st.selectbox(
         "SKU",
         skus,
-        key="sku_filter"
+        key="ss_sku"
     )
 
 with f3:
-
     unit = st.selectbox(
         "Satuan",
         ["Revenue (Rp)", "Karton", "Pieces"],
-        key="unit_filter"
+        key="ss_unit"
     )
 
 with f4:
-
     price = st.number_input(
         "Harga / pcs",
         min_value=1,
         value=850,
         step=50,
-        key="price_input"
+        key="ss_price"
     )
 
 with f5:
-
     selected_month = st.select_slider(
         "Bulan simulasi",
         options=MONTHS,
         value=MONTHS[0],
         format_func=lambda x: x.strftime("%b %Y"),
-        key="month_slider"
+        key="ss_month"
     )
 
 
 c_check, c_note = st.columns(
-    [1.7, 4.3],
+    [1.55, 4.45],
     gap="small"
 )
 
 with c_check:
-
     match_aggressive = st.checkbox(
         "Samakan volume Agresif dengan Phasing",
         value=False,
-        key="match_volume"
+        key="ss_match"
     )
 
 with c_note:
-
     st.caption(
         f"Menampilkan performa sampai "
         f"{selected_month.strftime('%B %Y')} · "
@@ -552,17 +419,13 @@ with c_note:
 def simulate(scenario, cutoff=False):
 
     if scenario == "Agresif":
-
         start_col = (
             "phasing"
             if match_aggressive
             else "aggressive"
         )
-
     else:
-
         start_col = "phasing"
-
 
     schedule = df_schedule[
         df_schedule["scenario"] == scenario
@@ -570,10 +433,8 @@ def simulate(scenario, cutoff=False):
 
     data = df.copy()
 
-
     # Region filter
     if selected_region != "Semua":
-
         data = data[
             data["region"] == selected_region
         ]
@@ -582,14 +443,11 @@ def simulate(scenario, cutoff=False):
             schedule["region"] == selected_region
         ]
 
-
     # SKU filter
     if selected_sku != "Semua":
-
         data = data[
             data["sku"] == selected_sku
         ]
-
 
     # Attach opening schedule
     data = data.merge(
@@ -599,7 +457,6 @@ def simulate(scenario, cutoff=False):
         on=["region", "city"],
         how="inner"
     )
-
 
     # First positive month for each city and SKU
     first_positive = (
@@ -624,13 +481,11 @@ def simulate(scenario, cutoff=False):
         data["month"] >= data["profile_start"]
     ].copy()
 
-
     # Calculate month offset
     offset = (
         data["month"].dt.to_period("M").astype("int64")
         - data["profile_start"].dt.to_period("M").astype("int64")
     )
-
 
     # Shift profile to city opening month
     shifted_month = (
@@ -642,7 +497,6 @@ def simulate(scenario, cutoff=False):
         shifted_month.dt.to_timestamp()
     )
 
-
     # Simulation horizon
     data = data[
         data["simulation_month"].between(
@@ -651,78 +505,71 @@ def simulate(scenario, cutoff=False):
         )
     ].copy()
 
-
     if cutoff:
-
         data = data[
             data["simulation_month"] <= selected_month
         ].copy()
 
-
     data["volume"] = data[start_col]
 
-
-    # Revenue
     if unit == "Revenue (Rp)":
-
         data["value"] = (
             data["volume"]
             * data["conversion_factor"]
             * price
         )
 
-
-    # Pieces
     elif unit == "Pieces":
+        # Conversion from carton to pieces based on SKU
+        pieces_per_carton = {
+            "3s": 3 * 60,
+            "5s": 5 * 40,
+            "35s": 35 * 6,
+            "5kg": 250,
+        }
 
-        data["pieces_per_carton"] = (
-            data["sku"].map(PIECES_PER_CARTON)
+        sku_key = (
+            data["sku"]
+            .astype(str)
+            .str.strip()
+            .str.lower()
         )
 
-        if data["pieces_per_carton"].isna().any():
+        data["pieces_per_carton"] = sku_key.map(
+            pieces_per_carton
+        )
 
-            unknown = sorted(
+        # Stop rather than silently calculate incorrect pieces
+        if data["pieces_per_carton"].isna().any():
+            unknown_skus = sorted(
                 data.loc[
                     data["pieces_per_carton"].isna(),
                     "sku"
-                ].astype(str).unique()
+                ].astype(str).unique().tolist()
             )
-
             raise ValueError(
-                "Konversi Pieces belum tersedia untuk SKU: "
-                + ", ".join(unknown)
+                "Konversi pieces belum tersedia untuk SKU: "
+                + ", ".join(unknown_skus)
             )
 
         data["value"] = (
-            data["volume"]
-            * data["pieces_per_carton"]
+            data["volume"] * data["pieces_per_carton"]
         )
 
-
-    # Carton
     else:
-
         data["value"] = data["volume"]
-
 
     return data, schedule
 
 
-try:
-
-    results = {
-        scenario: simulate(scenario, cutoff=True)
-        for scenario in SCENARIOS
-    }
-
-except Exception as error:
-
-    st.error(f"Gagal menjalankan simulasi: {error}")
-    st.stop()
+results = {
+    scenario: simulate(scenario, cutoff=True)
+    for scenario in SCENARIOS
+}
 
 
 # ============================================================
-# KPI CARDS
+# KPI CARDS — TWO SCENARIOS
 # ============================================================
 
 summary = {}
@@ -758,7 +605,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-kpi_cols = st.columns(2, gap="medium")
+kpi_cols = st.columns(2, gap="small")
 
 accents = [GREEN, LIME]
 
@@ -767,59 +614,39 @@ for i, scenario in enumerate(SCENARIOS):
     item = summary[scenario]
 
     if unit == "Revenue (Rp)":
-
         monthly_display = f"Rp {item['monthly']:,.0f}"
         cumulative_display = f"Rp {item['cumulative']:,.0f}"
-
     elif unit == "Pieces":
-
         monthly_display = f"{item['monthly']:,.0f} pieces"
         cumulative_display = f"{item['cumulative']:,.0f} pieces"
-
     else:
-
         monthly_display = f"{item['monthly']:,.0f} karton"
         cumulative_display = f"{item['cumulative']:,.0f} karton"
-
 
     with kpi_cols[i]:
 
         st.html(f"""
         <div class="kpi-card" style="--accent:{accents[i]}">
+          <div class="kpi-name">{html.escape(scenario)}</div>
 
-            <div class="kpi-name">
-                {html.escape(scenario)}
-            </div>
+          <div class="kpi-label">KOTA DIBUKA</div>
 
-            <div class="kpi-label">
-                KOTA DIBUKA
-            </div>
+          <div class="kpi-value">
+            {item['opened']:,}
+            <span style="
+                font-size:10px;
+                font-weight:600;
+                color:#718176
+            ">/ 102</span>
+          </div>
 
-            <div class="kpi-value">
-                {item['opened']:,}
-                <span style="
-                    font-size:13px;
-                    color:#718176;
-                    font-weight:600
-                ">
-                    / 102
-                </span>
-            </div>
-
-            <div class="kpi-foot">
-                Bulanan:
-                <b style="color:#174B35">
-                    {monthly_display}
-                </b>
-
-                &nbsp;·&nbsp;
-
-                Kumulatif:
-                <b style="color:#174B35">
-                    {cumulative_display}
-                </b>
-            </div>
-
+          <div class="kpi-foot">
+            Bulanan:
+            <b style="color:#174B35">{monthly_display}</b>
+            &nbsp;·&nbsp;
+            Kumulatif:
+            <b style="color:#174B35">{cumulative_display}</b>
+          </div>
         </div>
         """)
 
@@ -831,11 +658,7 @@ for i, scenario in enumerate(SCENARIOS):
 def normalize_map_name(value):
 
     value = str(value).strip().upper()
-
-    value = unicodedata.normalize(
-        "NFKD",
-        value
-    )
+    value = unicodedata.normalize("NFKD", value)
 
     value = "".join(
         ch for ch in value
@@ -843,12 +666,7 @@ def normalize_map_name(value):
     )
 
     value = value.replace("/", " ")
-
-    value = re.sub(
-        r"[^A-Z0-9 ]+",
-        " ",
-        value
-    )
+    value = re.sub(r"[^A-Z0-9 ]+", " ", value)
 
     value = re.sub(
         r"\b(KABUPATEN|KAB|KOTA|KOT)\b",
@@ -888,11 +706,11 @@ def map_city_alias(value):
 
 
 # ============================================================
-# MAP AND CHART LAYOUT
+# MAIN VISUALS — MAP + CUMULATIVE CHART
 # ============================================================
 
 left, right = st.columns(
-    [1.35, 1],
+    [1.38, 1],
     gap="medium"
 )
 
@@ -911,7 +729,7 @@ with left:
     map_scenario = st.selectbox(
         "Skenario peta",
         SCENARIOS,
-        key="map_scenario",
+        key="ss_map_scenario",
         label_visibility="collapsed"
     )
 
@@ -925,7 +743,6 @@ with left:
             ["region", "city", "opening_month"]
         ].drop_duplicates().copy()
 
-
         map_schedule["map_region"] = (
             map_schedule["region"].apply(map_region_name)
         )
@@ -933,7 +750,6 @@ with left:
         map_schedule["map_city"] = (
             map_schedule["city"].apply(map_city_alias)
         )
-
 
         map_schedule.loc[
             map_schedule["city"]
@@ -943,16 +759,13 @@ with left:
             "map_city"
         ] = "KUNINGAN KOTA"
 
-
         opened_lookup = {
             (row.map_region, row.map_city): row.opening_month
             for row in map_schedule.itertuples(index=False)
         }
 
-
         map_rows = []
         map_features = []
-
 
         for feature in boundary_geojson["features"]:
 
@@ -961,13 +774,11 @@ with left:
             region_name = props["region"]
             admin_name = props["admin_area"]
 
-
             if (
                 selected_region != "Semua"
                 and region_name != map_region_name(selected_region)
             ):
                 continue
-
 
             map_features.append(feature)
 
@@ -978,10 +789,9 @@ with left:
                 )
             )
 
-
             if opening is None:
 
-                status = "Belum terpetakan"
+                status = "Belum ada jadwal / belum terpetakan"
                 opening_label = "Belum terpetakan"
 
             elif opening > selected_month:
@@ -999,7 +809,6 @@ with left:
                 status = "Sudah dibuka"
                 opening_label = opening.strftime("%b %Y")
 
-
             map_rows.append({
                 "map_key": props["map_key"],
                 "region": region_name,
@@ -1008,14 +817,12 @@ with left:
                 "Status": status
             })
 
-
         map_df = pd.DataFrame(map_rows)
 
         map_geojson = {
             "type": "FeatureCollection",
             "features": map_features
         }
-
 
         if not map_df.empty:
 
@@ -1037,17 +844,16 @@ with left:
                         "Sudah dibuka",
                         "Baru dibuka",
                         "Belum dibuka",
-                        "Belum terpetakan"
+                        "Belum ada jadwal / belum terpetakan"
                     ]
                 },
                 color_discrete_map={
                     "Sudah dibuka": GREEN,
                     "Baru dibuka": YELLOW,
                     "Belum dibuka": "#DCE5DE",
-                    "Belum terpetakan": "#F1F3F1"
+                    "Belum ada jadwal / belum terpetakan": "#F1F3F1"
                 }
             )
-
 
             map_fig.update_geos(
                 fitbounds="locations",
@@ -1055,60 +861,59 @@ with left:
                 showcountries=False,
                 showcoastlines=False,
                 showframe=False,
-                bgcolor=WHITE
+                bgcolor="#FFFFFF"
             )
 
-
             map_fig.update_traces(
-                marker_line_color=WHITE,
+                marker_line_color="#FFFFFF",
                 marker_line_width=0.65
             )
 
-
             map_fig.update_layout(
-                height=390,
-                margin=dict(
-                    l=0,
-                    r=0,
-                    t=5,
-                    b=5
-                ),
-                paper_bgcolor=WHITE,
-                plot_bgcolor=WHITE,
-                font=dict(
-                    family="Arial",
-                    color=TEXT,
-                    size=11
-                ),
+                height=270,
+                margin=dict(l=0, r=0, t=0, b=0),
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
                 legend=dict(
-                    title="Status rollout",
+                    title=dict(
+                        text="Status rollout",
+                        font=dict(
+                            family="Arial",
+                            size=10,
+                            color=TEXT
+                        )
+                    ),
                     font=dict(
-                        size=10,
+                        family="Arial",
+                        size=9,
                         color=TEXT
                     ),
                     orientation="h",
                     yanchor="bottom",
-                    y=0,
+                    y=0.0,
                     xanchor="center",
                     x=0.5,
-                    bgcolor="rgba(255,255,255,0.95)"
+                    bgcolor="rgba(255,255,255,0.96)",
+                    bordercolor=BORDER,
+                    borderwidth=0
+                ),
+                font=dict(
+                    family="Arial",
+                    color=TEXT
                 )
             )
-
 
             st.plotly_chart(
                 map_fig,
                 use_container_width=True,
-                config={
-                    "displayModeBar": False
-                },
-                key="rollout_map"
+                config={"displayModeBar": False},
+                key="ss_map"
             )
-
 
             matched_count = int(
                 (
-                    map_df["Status"] != "Belum terpetakan"
+                    map_df["Status"]
+                    != "Belum ada jadwal / belum terpetakan"
                 ).sum()
             )
 
@@ -1116,26 +921,21 @@ with left:
                 f"{matched_count}/{len(map_df)} wilayah terpetakan."
             )
 
-
         else:
-
             st.info(
                 "Tidak ada polygon untuk filter wilayah ini."
             )
 
-
     except FileNotFoundError:
 
         st.warning(
-            "File rollout_boundaries.geojson tidak ditemukan."
+            "File rollout_boundaries.geojson tidak ditemukan "
+            "di folder dashboard."
         )
-
 
     except Exception as error:
 
-        st.error(
-            f"Peta gagal dimuat: {error}"
-        )
+        st.error(f"Peta gagal dimuat: {error}")
 
 
 # ============================================================
@@ -1150,7 +950,6 @@ with right:
     )
 
     chart_parts = []
-
 
     for scenario in SCENARIOS:
 
@@ -1167,21 +966,15 @@ with right:
             .reset_index()
         )
 
-        monthly.columns = [
-            "Bulan",
-            "Nilai"
-        ]
-
+        monthly.columns = ["Bulan", "Nilai"]
         monthly["Skenario"] = scenario
 
         chart_parts.append(monthly)
-
 
     chart_df = pd.concat(
         chart_parts,
         ignore_index=True
     )
-
 
     fig = px.line(
         chart_df,
@@ -1196,32 +989,25 @@ with right:
         }
     )
 
-
     fig.update_traces(
-        line=dict(width=3)
+        line=dict(width=2.5)
     )
 
-
     fig.update_layout(
-        height=390,
-        margin=dict(
-            l=8,
-            r=8,
-            t=10,
-            b=5
-        ),
-        paper_bgcolor=WHITE,
-        plot_bgcolor=WHITE,
+        height=270,
+        margin=dict(l=5, r=5, t=4, b=4),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
         font=dict(
             family="Arial",
-            size=11,
+            size=10,
             color=TEXT
         ),
         legend=dict(
             title=None,
             font=dict(
                 color=TEXT,
-                size=10
+                size=9
             ),
             orientation="h",
             yanchor="bottom",
@@ -1233,7 +1019,7 @@ with right:
             title=None,
             tickfont=dict(
                 color=MUTED,
-                size=10
+                size=9
             ),
             showgrid=False,
             linecolor=BORDER,
@@ -1243,7 +1029,7 @@ with right:
             title=None,
             tickfont=dict(
                 color=MUTED,
-                size=10
+                size=9
             ),
             gridcolor="#E8EEE5",
             zeroline=False,
@@ -1252,14 +1038,11 @@ with right:
         hovermode="x unified"
     )
 
-
     st.plotly_chart(
         fig,
         use_container_width=True,
-        config={
-            "displayModeBar": False
-        },
-        key="cumulative_chart"
+        config={"displayModeBar": False},
+        key="ss_cumulative"
     )
 
 
@@ -1270,9 +1053,9 @@ with right:
 st.html("""
 <div style="
     text-align:center;
-    padding:8px 0 4px;
+    padding:2px 0 0;
     color:#9AA79D;
-    font-size:10px;
+    font-size:9px;
     letter-spacing:1.1px;
     font-weight:650;
 ">
