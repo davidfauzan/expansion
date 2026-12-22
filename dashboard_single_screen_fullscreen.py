@@ -33,7 +33,7 @@ PALE = "#F3F8F0"
 WHITE = "#FFFFFF"
 
 MONTHS = pd.date_range("2027-05-01", "2028-12-01", freq="MS")
-SCENARIOS = ["Agresif", "Phasing"]
+SCENARIOS = ["Phasing"]
 
 PIECES_PER_CARTON = {
     "3s": 180,
@@ -138,6 +138,19 @@ h1, h2, h3, h4, p, label,
 [data-testid="stCheckbox"] span {
     background-color: #FFFFFF !important;
     border-color: #A9C9A4 !important;
+}
+
+/* Number input: satu border tipis, tanpa bayangan tebal */
+[data-testid="stNumberInput"],
+[data-testid="stNumberInput"] * {
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: #D7E5D3 !important;
+}
+
+[data-testid="stNumberInput"] > div > div,
+[data-testid="stNumberInput"] [data-testid="stNumberInputContainer"] {
+    border-radius: 9px !important;
 }
 
 /* Number input */
@@ -401,24 +414,11 @@ with f5:
     )
 
 
-c_check, c_note = st.columns(
-    [1.7, 4.3],
-    gap="small"
+st.caption(
+    f"Menampilkan performa sampai "
+    f"{selected_month.strftime('%B %Y')} · "
+    f"Geser slider untuk mengubah periode simulasi."
 )
-
-with c_check:
-    match_aggressive = st.checkbox(
-        "Samakan volume Agresif dengan Phasing",
-        value=False,
-        key="match_volume"
-    )
-
-with c_note:
-    st.caption(
-        f"Menampilkan performa sampai "
-        f"{selected_month.strftime('%B %Y')} · "
-        f"Geser slider untuk mengubah periode simulasi."
-    )
 
 
 # ============================================================
@@ -427,12 +427,7 @@ with c_note:
 
 def simulate(scenario, cutoff=False):
 
-    if scenario == "Agresif":
-        start_col = (
-            "phasing" if match_aggressive else "aggressive"
-        )
-    else:
-        start_col = "phasing"
+    start_col = "phasing"
 
     schedule = df_schedule[
         df_schedule["scenario"] == scenario
@@ -586,51 +581,57 @@ for scenario in SCENARIOS:
 
 
 st.markdown(
-    '<div class="section-title">Scenario Comparison</div>',
+    '<div class="section-title">Ringkasan Rollout</div>',
     unsafe_allow_html=True
 )
 
-kpi_cols = st.columns(2, gap="medium")
-accents = [GREEN, LIME]
+item = summary["Phasing"]
 
-for i, scenario in enumerate(SCENARIOS):
+if unit == "Revenue (Rp)":
+    monthly_display = f"Rp {item['monthly']:,.0f}"
+    cumulative_display = f"Rp {item['cumulative']:,.0f}"
+    unit_note = ""
 
-    item = summary[scenario]
+elif unit == "Pieces":
+    monthly_display = f"{item['monthly']:,.0f}"
+    cumulative_display = f"{item['cumulative']:,.0f}"
+    unit_note = "pieces"
 
-    if unit == "Revenue (Rp)":
-        monthly_display = f"Rp {item['monthly']:,.0f}"
-        cumulative_display = f"Rp {item['cumulative']:,.0f}"
+else:
+    monthly_display = f"{item['monthly']:,.0f}"
+    cumulative_display = f"{item['cumulative']:,.0f}"
+    unit_note = "karton"
 
-    elif unit == "Pieces":
-        monthly_display = f"{item['monthly']:,.0f} pieces"
-        cumulative_display = f"{item['cumulative']:,.0f} pieces"
+kpi_items = [
+    (
+        "KOTA DIBUKA",
+        f"{item['opened']:,}",
+        "dari 102 kota",
+        GREEN,
+    ),
+    (
+        "OMSET BULAN INI" if unit == "Revenue (Rp)" else "VOLUME BULAN INI",
+        monthly_display,
+        unit_note or selected_month.strftime("%B %Y"),
+        LIME,
+    ),
+    (
+        "KUMULATIF",
+        cumulative_display,
+        unit_note or "sejak May 2027",
+        YELLOW,
+    ),
+]
 
-    else:
-        monthly_display = f"{item['monthly']:,.0f} karton"
-        cumulative_display = f"{item['cumulative']:,.0f} karton"
+kpi_cols = st.columns(3, gap="medium")
 
-    with kpi_cols[i]:
+for col, (label, value, foot, accent) in zip(kpi_cols, kpi_items):
+    with col:
         st.html(f"""
-        <div class="kpi-card" style="--accent:{accents[i]}">
-            <div class="kpi-name">{html.escape(scenario)}</div>
-            <div class="kpi-label">KOTA DIBUKA</div>
-            <div class="kpi-value">
-                {item['opened']:,}
-                <span style="
-                    font-size:13px;
-                    color:#718176;
-                    font-weight:600
-                ">
-                    / 102
-                </span>
-            </div>
-            <div class="kpi-foot">
-                Bulanan:
-                <b style="color:#174B35">{monthly_display}</b>
-                &nbsp;·&nbsp;
-                Kumulatif:
-                <b style="color:#174B35">{cumulative_display}</b>
-            </div>
+        <div class="kpi-card" style="--accent:{accent}">
+            <div class="kpi-label">{html.escape(label)}</div>
+            <div class="kpi-value">{html.escape(value)}</div>
+            <div class="kpi-foot">{html.escape(foot)}</div>
         </div>
         """)
 
@@ -709,18 +710,11 @@ with left:
         unsafe_allow_html=True
     )
 
-    map_scenario = st.selectbox(
-        "Skenario peta",
-        SCENARIOS,
-        key="map_scenario",
-        label_visibility="collapsed"
-    )
-
     try:
 
         boundary_geojson = load_boundaries()
 
-        _, map_schedule = results[map_scenario]
+        _, map_schedule = results["Phasing"]
 
         map_schedule = map_schedule[
             ["region", "city", "opening_month"]
@@ -945,8 +939,7 @@ with right:
         markers=False,
         template="plotly_white",
         color_discrete_map={
-            "Agresif": GREEN,
-            "Phasing": LIME
+            "Phasing": GREEN
         }
     )
 
