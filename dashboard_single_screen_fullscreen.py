@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import html
 import json
@@ -48,7 +47,7 @@ PIECES_PER_CARTON = {
 # 2. GLOBAL CSS
 # ============================================================
 
-st.markdown("""
+st.html("""
 <style>
 /* ============================================================
    FORCE LIGHT APPEARANCE INDEPENDENT OF DEVICE / BROWSER THEME
@@ -98,95 +97,47 @@ h1, h2, h3, h4, p, label,
 }
 
 /* ============================================================
-   SELECTBOX CONTROL — WHITE BODY, TEXT AND ARROW
+   SELECTBOX (Streamlit baru: react-aria, bukan baseweb)
    ============================================================ */
 [data-testid="stSelectbox"],
-[data-testid="stSelectbox"] *,
-[data-testid="stSelectbox"] *::before,
-[data-testid="stSelectbox"] *::after {
-    color-scheme: light !important;
-}
-
-/* Streamlit / BaseWeb select root and every nested surface */
-[data-testid="stSelectbox"] [data-baseweb="select"],
-[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div > div,
-[data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    border-color: #D7E5D3 !important;
-    border-radius: 9px !important;
-    box-shadow: none !important;
-}
-
-/* Defeat dark-theme fills applied to BaseWeb internal wrappers */
-[data-testid="stSelectbox"] [data-baseweb="select"] div,
-[data-testid="stSelectbox"] [data-baseweb="select"] span {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-}
-
-/* Arrow wrapper and icon */
-[data-testid="stSelectbox"] [data-baseweb="select"] svg,
-[data-testid="stSelectbox"] [data-baseweb="select"] path {
-    background: transparent !important;
-    color: #263D31 !important;
-    fill: #263D31 !important;
-    stroke: #263D31 !important;
-}
-
-[data-testid="stSelectbox"] span,
+[data-testid="stSelectbox"] div,
 [data-testid="stSelectbox"] input,
 [data-testid="stSelectbox"] [role="combobox"] {
+    color-scheme: light !important;
+    background-color: #FFFFFF !important;
     color: #263D31 !important;
     -webkit-text-fill-color: #263D31 !important;
 }
 
-[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover {
-    border-color: #A9C9A4 !important;
-}
-
-[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {
-    border-color: #16834A !important;
-    box-shadow: 0 0 0 1px #16834A !important;
+[data-testid="stSelectbox"] svg {
+    fill: #263D31 !important;
+    color: #263D31 !important;
 }
 
 /* ============================================================
-   DROPDOWN POPUP — BASEWEB PORTAL (RENDERED OUTSIDE WIDGET)
+   DAFTAR PILIHAN (dirender di luar widget)
    ============================================================ */
-[data-baseweb="popover"],
-[data-baseweb="popover"] > div,
-[data-baseweb="popover"] [data-baseweb="menu"],
-[data-baseweb="popover"] ul,
-[data-baseweb="menu"],
-[data-baseweb="menu"] ul {
+[role="listbox"],
+[role="listbox"] *,
+[role="option"],
+[role="option"] * {
     color-scheme: light !important;
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-}
-
-[data-baseweb="popover"] li,
-[data-baseweb="popover"] [role="option"],
-[data-baseweb="menu"] li,
-[data-baseweb="menu"] [role="option"] {
-    color-scheme: light !important;
-    background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     color: #263D31 !important;
     -webkit-text-fill-color: #263D31 !important;
 }
 
-[data-baseweb="popover"] [role="option"]:hover,
-[data-baseweb="menu"] [role="option"]:hover,
-[data-baseweb="popover"] [aria-selected="true"],
-[data-baseweb="menu"] [aria-selected="true"] {
-    background: #F3F8F0 !important;
+[role="option"]:hover,
+[role="option"]:hover *,
+[role="option"][aria-selected="true"],
+[role="option"][aria-selected="true"] * {
     background-color: #F3F8F0 !important;
-    color: #174B35 !important;
-    -webkit-text-fill-color: #174B35 !important;
+}
+
+/* Checkbox */
+[data-testid="stCheckbox"] span {
+    background-color: #FFFFFF !important;
+    border-color: #A9C9A4 !important;
 }
 
 /* Number input */
@@ -331,7 +282,7 @@ h1, h2, h3, h4, p, label,
     .header-tag { font-size: 9px; }
 }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 
 # ============================================================
@@ -921,7 +872,7 @@ with left:
 
             st.plotly_chart(
                 map_fig,
-                use_container_width=True,
+                width="stretch",
                 config={"displayModeBar": False},
                 key="rollout_map"
             )
@@ -1041,7 +992,7 @@ with right:
 
     st.plotly_chart(
         fig,
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False},
         key="cumulative_chart"
     )
