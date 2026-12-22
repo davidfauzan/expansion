@@ -152,6 +152,26 @@ html body [data-testid="stNumberInput"][data-testid="stNumberInput"][data-testid
     background-image: none !important;
 }
 
+/* Number input: wadah angka ikut putih (sebelumnya latar gelap mengintip) */
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"] [data-testid="stNumberInputContainer"],
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"] [data-testid="stNumberInputField"] {
+    background-color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"] div:has(> [data-testid="stNumberInputContainer"]) {
+    background-color: #FFFFFF !important;
+    border: 1px solid #D7E5D3 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+}
+
+html body [data-testid="stNumberInput"][data-testid="stNumberInput"] button {
+    border: 0 !important;
+    background-color: #F3F8F0 !important;
+}
+
 /* Number input: satu border tipis, tanpa bayangan tebal */
 [data-testid="stNumberInput"],
 [data-testid="stNumberInput"] * {
