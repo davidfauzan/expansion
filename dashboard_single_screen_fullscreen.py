@@ -50,23 +50,23 @@ PIECES_PER_CARTON = {
 
 st.html("""
 <style>
-
-/* GLOBAL LIGHT MODE */
-:root {
-    color-scheme: light !important;
-}
-
+/* ============================================================
+   FORCE LIGHT APPEARANCE INDEPENDENT OF DEVICE / BROWSER THEME
+   ============================================================ */
+:root,
 html,
 body,
 [data-testid="stApp"],
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
 .main {
+    color-scheme: light !important;
     background: #FFFFFF !important;
     color: #263D31 !important;
 }
 
-/* Hide Streamlit toolbar */
+/* Hide Streamlit chrome */
 [data-testid="stHeader"],
 [data-testid="stToolbar"],
 [data-testid="stDeployButton"],
@@ -86,114 +86,87 @@ footer {
 }
 
 /* Typography */
-h1, h2, h3, h4, p, label {
+h1, h2, h3, h4, p, label,
+[data-testid="stWidgetLabel"] p {
     color: #263D31 !important;
 }
 
 [data-testid="stWidgetLabel"] p {
-    color: #263D31 !important;
     font-weight: 650 !important;
     font-size: 0.85rem !important;
     margin-bottom: 0.2rem !important;
 }
 
-
 /* ============================================================
-   SELECTBOX — COMPLETE LIGHT STYLING
+   SELECTBOX CONTROL — WHITE BODY, TEXT AND ARROW
    ============================================================ */
-
-/* Force light color scheme */
-[data-testid="stSelectbox"] {
+[data-testid="stSelectbox"],
+[data-testid="stSelectbox"] * {
     color-scheme: light !important;
 }
 
-/* Main select control */
-[data-testid="stSelectbox"] [data-baseweb="select"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    border-radius: 9px !important;
-}
-
-/* Outer control */
+[data-testid="stSelectbox"] [data-baseweb="select"],
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
+    color: #263D31 !important;
     border: 1px solid #D7E5D3 !important;
     border-radius: 9px !important;
     box-shadow: none !important;
 }
 
-/* Selected value container */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:first-child {
+/* Keep selected-value area white */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div {
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     color: #263D31 !important;
-}
-
-/* Arrow container — target separately */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 0 8px 8px 0 !important;
     box-shadow: none !important;
 }
 
-/* Arrow container internal elements */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child * {
+/* Arrow wrapper and icon */
+[data-testid="stSelectbox"] [data-baseweb="select"] svg,
+[data-testid="stSelectbox"] [data-baseweb="select"] path {
     background: transparent !important;
-    background-color: transparent !important;
     color: #263D31 !important;
     fill: #263D31 !important;
     stroke: #263D31 !important;
 }
 
-/* All selectbox text */
-[data-testid="stSelectbox"] [data-baseweb="select"] span,
-[data-testid="stSelectbox"] [data-baseweb="select"] input,
+[data-testid="stSelectbox"] span,
+[data-testid="stSelectbox"] input,
 [data-testid="stSelectbox"] [role="combobox"] {
     color: #263D31 !important;
     -webkit-text-fill-color: #263D31 !important;
 }
 
-/* Arrow SVG */
-[data-testid="stSelectbox"] [data-baseweb="select"] svg {
-    background: transparent !important;
-    fill: #263D31 !important;
-    color: #263D31 !important;
-}
-
-/* Hover */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div:hover {
-    background: #FFFFFF !important;
     border-color: #A9C9A4 !important;
 }
 
-/* Focus */
 [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {
-    background: #FFFFFF !important;
     border-color: #16834A !important;
     box-shadow: 0 0 0 1px #16834A !important;
 }
 
-
 /* ============================================================
-   DROPDOWN MENU
+   DROPDOWN POPUP — BASEWEB PORTAL (RENDERED OUTSIDE WIDGET)
    ============================================================ */
-
 [data-baseweb="popover"],
 [data-baseweb="popover"] > div,
+[data-baseweb="popover"] [data-baseweb="menu"],
+[data-baseweb="popover"] ul,
 [data-baseweb="menu"],
-[data-baseweb="menu"] ul,
-[data-baseweb="popover"] ul {
+[data-baseweb="menu"] ul {
+    color-scheme: light !important;
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
-    color: #263D31 !important;
 }
 
 [data-baseweb="popover"] li,
 [data-baseweb="popover"] [role="option"],
+[data-baseweb="menu"] li,
 [data-baseweb="menu"] [role="option"] {
+    color-scheme: light !important;
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     color: #263D31 !important;
@@ -201,26 +174,19 @@ h1, h2, h3, h4, p, label {
 }
 
 [data-baseweb="popover"] [role="option"]:hover,
-[data-baseweb="menu"] [role="option"]:hover {
-    background: #F3F8F0 !important;
-    background-color: #F3F8F0 !important;
-    color: #174B35 !important;
-}
-
+[data-baseweb="menu"] [role="option"]:hover,
 [data-baseweb="popover"] [aria-selected="true"],
 [data-baseweb="menu"] [aria-selected="true"] {
     background: #F3F8F0 !important;
+    background-color: #F3F8F0 !important;
     color: #174B35 !important;
+    -webkit-text-fill-color: #174B35 !important;
 }
 
-
-/* ============================================================
-   NUMBER INPUT
-   ============================================================ */
-
+/* Number input */
 [data-testid="stNumberInput"] input {
+    color-scheme: light !important;
     background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
     color: #263D31 !important;
     -webkit-text-fill-color: #263D31 !important;
     border-color: #D7E5D3 !important;
@@ -228,7 +194,6 @@ h1, h2, h3, h4, p, label {
 
 [data-testid="stNumberInput"] button {
     background: #F3F8F0 !important;
-    background-color: #F3F8F0 !important;
     color: #263D31 !important;
     border-color: #D7E5D3 !important;
 }
@@ -237,11 +202,7 @@ h1, h2, h3, h4, p, label {
     background: #E7F1E3 !important;
 }
 
-
-/* ============================================================
-   CHECKBOX AND SLIDER
-   ============================================================ */
-
+/* Checkbox and slider */
 [data-testid="stCheckbox"] label,
 [data-testid="stCheckbox"] label p {
     color: #263D31 !important;
@@ -251,11 +212,7 @@ h1, h2, h3, h4, p, label {
     color: #16834A !important;
 }
 
-
-/* ============================================================
-   CAPTIONS AND SPACING
-   ============================================================ */
-
+/* Captions and spacing */
 [data-testid="stCaptionContainer"] p {
     color: #718176 !important;
     font-size: 0.78rem !important;
@@ -265,18 +222,9 @@ h1, h2, h3, h4, p, label {
     gap: 0.55rem !important;
 }
 
-
-/* ============================================================
-   HEADER
-   ============================================================ */
-
+/* Header */
 .top-header {
-    background: linear-gradient(
-        105deg,
-        #174B35 0%,
-        #16834A 72%,
-        #91BD32 100%
-    );
+    background: linear-gradient(105deg, #174B35 0%, #16834A 72%, #91BD32 100%);
     border-radius: 12px;
     padding: 13px 20px;
     margin-bottom: 14px;
@@ -288,7 +236,7 @@ h1, h2, h3, h4, p, label {
 }
 
 .top-kicker {
-    color: #E3F2BC;
+    color: #E3F2BC !important;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -296,20 +244,20 @@ h1, h2, h3, h4, p, label {
 }
 
 .top-title {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-size: 23px;
     line-height: 1.2;
     font-weight: 800;
 }
 
 .top-subtitle {
-    color: #E5F0E6;
+    color: #E5F0E6 !important;
     font-size: 11px;
     margin-top: 3px;
 }
 
 .header-tag {
-    color: #E3F2BC;
+    color: #E3F2BC !important;
     font-size: 11px;
     font-weight: 700;
     border: 1px solid rgba(255,255,255,.35);
@@ -318,11 +266,7 @@ h1, h2, h3, h4, p, label {
     white-space: nowrap;
 }
 
-
-/* ============================================================
-   SECTION TITLES
-   ============================================================ */
-
+/* Section titles */
 .section-title {
     color: #174B35 !important;
     font-size: 15px;
@@ -330,11 +274,7 @@ h1, h2, h3, h4, p, label {
     margin: 8px 0 5px 2px;
 }
 
-
-/* ============================================================
-   KPI CARDS
-   ============================================================ */
-
+/* KPI cards */
 .kpi-card {
     background: #F3F8F0;
     border: 1px solid #DFE9DC;
@@ -346,20 +286,20 @@ h1, h2, h3, h4, p, label {
 }
 
 .kpi-name {
-    color: #174B35;
+    color: #174B35 !important;
     font-size: 14px;
     font-weight: 800;
     margin-bottom: 7px;
 }
 
 .kpi-label {
-    color: #718176;
+    color: #718176 !important;
     font-size: 10px;
     font-weight: 700;
 }
 
 .kpi-value {
-    color: #16834A;
+    color: #16834A !important;
     font-size: 23px;
     line-height: 1.2;
     font-weight: 800;
@@ -367,16 +307,12 @@ h1, h2, h3, h4, p, label {
 }
 
 .kpi-foot {
-    color: #718176;
+    color: #718176 !important;
     font-size: 11px;
     line-height: 1.5;
 }
 
-
-/* ============================================================
-   PLOTLY CHARTS
-   ============================================================ */
-
+/* Plotly charts */
 [data-testid="stPlotlyChart"] {
     background: #FFFFFF !important;
     border: 1px solid #DFE9DC;
@@ -384,21 +320,10 @@ h1, h2, h3, h4, p, label {
     padding: 5px;
 }
 
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
 @media (max-width: 900px) {
-    .top-title {
-        font-size: 19px;
-    }
-
-    .header-tag {
-        font-size: 9px;
-    }
+    .top-title { font-size: 19px; }
+    .header-tag { font-size: 9px; }
 }
-
 </style>
 """)
 
