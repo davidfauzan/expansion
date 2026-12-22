@@ -132,56 +132,56 @@ st.html("""
     }
 
     
-/* Inputs — FORCE LIGHT THEME */
+    /* Inputs — FORCE LIGHT THEME */
 
-[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    border: 1px solid #D7E5D3 !important;
-    color: #263D31 !important;
-}
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D7E5D3 !important;
+        color: #263D31 !important;
+    }
 
-[data-testid="stSelectbox"] div[data-baseweb="select"] input,
-[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-[data-testid="stSelectbox"] div[role="combobox"] {
-    background-color: transparent !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-}
+    [data-testid="stSelectbox"] div[data-baseweb="select"] input,
+    [data-testid="stSelectbox"] div[data-baseweb="select"] span,
+    [data-testid="stSelectbox"] div[role="combobox"] {
+        background-color: transparent !important;
+        color: #263D31 !important;
+        -webkit-text-fill-color: #263D31 !important;
+    }
 
-[data-testid="stNumberInput"] input {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-    -webkit-text-fill-color: #263D31 !important;
-    border-color: #D7E5D3 !important;
-}
+    [data-testid="stNumberInput"] input {
+        background-color: #FFFFFF !important;
+        color: #263D31 !important;
+        -webkit-text-fill-color: #263D31 !important;
+        border-color: #D7E5D3 !important;
+    }
 
-[data-testid="stNumberInput"] button {
-    background-color: #F3F8F0 !important;
-    color: #263D31 !important;
-    border-color: #D7E5D3 !important;
-}
+    [data-testid="stNumberInput"] button {
+        background-color: #F3F8F0 !important;
+        color: #263D31 !important;
+        border-color: #D7E5D3 !important;
+    }
 
-[data-testid="stSelectbox"] svg {
-    fill: #263D31 !important;
-    color: #263D31 !important;
-}
+    [data-testid="stSelectbox"] svg {
+        fill: #263D31 !important;
+        color: #263D31 !important;
+    }
 
-/* Dropdown menu options */
-div[data-baseweb="popover"] {
-    background-color: #FFFFFF !important;
-}
+    /* Dropdown menu options */
+    div[data-baseweb="popover"] {
+        background-color: #FFFFFF !important;
+    }
 
-div[data-baseweb="popover"] li,
-div[data-baseweb="popover"] ul,
-div[data-baseweb="popover"] [role="option"] {
-    background-color: #FFFFFF !important;
-    color: #263D31 !important;
-}
+    div[data-baseweb="popover"] li,
+    div[data-baseweb="popover"] ul,
+    div[data-baseweb="popover"] [role="option"] {
+        background-color: #FFFFFF !important;
+        color: #263D31 !important;
+    }
 
-div[data-baseweb="popover"] [role="option"]:hover {
-    background-color: #F3F8F0 !important;
-    color: #174B35 !important;
-}
+    div[data-baseweb="popover"] [role="option"]:hover {
+        background-color: #F3F8F0 !important;
+        color: #174B35 !important;
+    }
 
 
     /* Header */
